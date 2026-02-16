@@ -1,20 +1,5 @@
-import type { PdfFacts } from '../src/types/pdf-facts.ts'
-
-export function buildPrompt(facts: PdfFacts): string {
-  const { global: g } = facts
-  const topKeywords = g.allKeywords.slice(0, 15).join(', ')
-  const dateRange =
-    g.allDates.length > 0
-      ? g.allDates
-          .map((d) => d.iso)
-          .sort()
-          .filter((_, i, arr) => i === 0 || i === arr.length - 1)
-          .join(' a ')
-      : 'N/A'
-  const totalAmount = g.allAmounts.reduce((sum, a) => sum + a.value, 0)
-
-  return `# Prompt Base - CobraIA Dashboard
-## Generado automáticamente el ${facts.generatedAt}
+const a=`# Prompt Base - CobraIA Dashboard
+## Generado automáticamente el 2026-02-16T21:54:10.288Z
 
 ---
 
@@ -24,13 +9,13 @@ para la empresa Yalutec. Tu objetivo es analizar datos de cuentas por cobrar (Cx
 y proporcionar recomendaciones accionables para recuperar cartera vencida.
 
 ## 2. Datos del Portafolio
-- **Documentos analizados:** ${g.totalDocuments}
-- **Total de palabras procesadas:** ${g.totalWords.toLocaleString('es-GT')}
-- **Fechas detectadas:** ${g.totalDates}
-- **Montos detectados:** ${g.totalAmounts}
-- **Rango de fechas:** ${dateRange}
-- **Monto total detectado:** $${totalAmount.toLocaleString('en-US', { minimumFractionDigits: 2 })}
-- **Palabras clave principales:** ${topKeywords}
+- **Documentos analizados:** 4
+- **Total de palabras procesadas:** 18,878
+- **Fechas detectadas:** 66
+- **Montos detectados:** 10
+- **Rango de fechas:** 0002-11-22 a 9894-11-11
+- **Monto total detectado:** $801,424,039.92
+- **Palabras clave principales:** fechano, monto, invblusas, qvencido, contacto, información, cuenta, invaviones, invcaminos, yalutec, vencido, mora, rojo, establecer, pago
 
 ## 3. Segmentos de Riesgo
 | Segmento | Descripción |
@@ -82,5 +67,4 @@ Responder en formato estructurado con:
 - Semana 2: Envío de carta de pre-aviso legal...
 - Semana 3: Reunión presencial o virtual...
 - Semana 4: Evaluación para escalamiento legal...
-`
-}
+`;export{a as default};
